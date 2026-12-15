@@ -319,3 +319,48 @@ footer p { margin: 4px 0; }
 #screens { background: linear-gradient(180deg, var(--sky) 0%, #A9DAF6 100%); }
 #screens .sub, #screens .shot figcaption { color: var(--navy); }
 #screens .shot img { border-color: #fff; background: #E8F5FD; box-shadow: 0 14px 34px rgba(47, 53, 84, .22); }
+
+/* ── 버블톡 친구들(캐릭터 소개) ── */
+.friends { background: linear-gradient(180deg, #F4F0FD 0%, var(--cream) 100%); }
+.pals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pal { background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); padding: 24px 22px 26px; text-align: center; display: flex; flex-direction: column; }
+.pal > div { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.pal img { width: 160px; height: 160px; object-fit: contain; margin: 0 auto 14px; }
+.pal h3 { font-family: var(--head); font-size: 26px; }
+.pal .pal-tag { display: inline-block; margin: 6px 0 10px; padding: 2px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+.pal p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.65; }
+.p-sky { border-color: #BFE3F8; } .p-sky .pal-tag { background: var(--notice); color: var(--sky-ink); }
+.p-me { border-color: #D9CFF6; } .p-me .pal-tag { background: var(--me); color: #6A55B8; }
+.p-pink { border-color: #F6C9DA; } .p-pink .pal-tag { background: var(--pink); color: #B4537A; }
+/* 이야기 더 보기: 펼치면 짧은 소개 대신 전체 이야기 + 그림 3개 */
+.pal details.more { margin-top: auto; padding-top: 14px; }
+.pal details.more[open] { margin-top: 0; display: flex; flex-direction: column; }
+.pal details.more summary { list-style: none; cursor: pointer; align-self: center; display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--cream); color: var(--navy); font-size: 14px; font-weight: 600; }
+.pal details.more[open] summary { order: 3; }
+.pal details.more summary::-webkit-details-marker { display: none; }
+.pal details.more summary::after { content: "▾"; font-size: 12px; color: var(--muted); }
+.pal details.more[open] summary::after { content: "▴"; }
+.pal details.more summary .c, .pal details.more[open] summary .o { display: none; }
+.pal details.more[open] summary .c { display: inline; }
+.pal details.more p { margin: 0 0 12px; color: var(--navy); }
+.pal:has(details[open]) p.short { display: none; }
+.pal .more-pics { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
+.pal .more-pics img { width: 76px; height: 76px; margin: 0; }
+.p-sky .more summary:hover { border-color: #BFE3F8; } .p-me .more summary:hover { border-color: #D9CFF6; } .p-pink .more summary:hover { border-color: #F6C9DA; }
+@media (max-width: 860px) {
+  .pals { grid-template-columns: 1fr; max-width: 560px; margin: 0 auto; gap: 14px; }
+  .pal { flex-direction: row; align-items: flex-start; gap: 16px; text-align: left; padding: 16px 18px; }
+  .pal > div { align-items: flex-start; }
+  .pal img { width: 100px; height: 100px; flex: none; margin: 6px 0 0; }
+  .pal h3 { font-size: 23px; }
+  .pal .pal-tag { margin: 2px 0 6px; font-size: 13px; }
+  .pal p { font-size: 15px; }
+  .pal details.more { margin-top: 0; padding-top: 10px; }
+  .pal details.more summary { align-self: flex-start; padding: 5px 14px; font-size: 13px; }
+  .pal .more-pics img { width: 64px; height: 64px; }
+  /* 펼치면 그림을 위로 올려 글을 넓게 */
+  .pal:has(details[open]) { flex-direction: column; align-items: center; text-align: center; }
+  .pal:has(details[open]) > div { align-items: center; }
+  .pal:has(details[open]) img { margin: 0; }
+  .pal:has(details[open]) details.more summary { align-self: center; }
+}
