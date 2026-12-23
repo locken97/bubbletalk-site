@@ -55,6 +55,7 @@ def body_html(text):
     return '\n'.join(out)
 
 
+PLAY = 'https://play.google.com/store/apps/details?id=kr.bubbletalk.app'
 NAV = [('index.html', '소개'), ('guardian.html', '보호자 안내'), ('faq.html', '자주 묻는 질문'), ('notice.html', '공지사항'), ('inquiry.html', '문의하기')]
 
 
@@ -91,7 +92,7 @@ def page(filename, title, desc, main, extra_head=''):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -157,7 +158,7 @@ index_main = '''<section class="hero">
       <p class="lead">말하고, 보고, 퐁! 버블톡은 말풍선이 정해진 시간만 떠 있다가 사라지는 메신저예요.
         쌓이는 기록 대신, 지금 나누는 대화에 집중할 수 있어요.</p>
       <div class="badges">
-        <span class="soon">구글 플레이 출시 준비 중</span>
+        <a class="store" href="https://play.google.com/store/apps/details?id=kr.bubbletalk.app" target="_blank" rel="noopener">구글 플레이에서 받기</a>
         <a class="ghost" href="#features">어떻게 다른가요</a>
       </div>
     </div>
@@ -176,7 +177,7 @@ index_main = '''<section class="hero">
 <section class="block" id="screens">
   <div class="wrap">
     <h2>앱 화면</h2>
-    <p class="sub">개발 중인 실제 앱 화면이에요. 출시 전에 조금씩 바뀔 수 있어요.</p>
+    <p class="sub">실제 앱 화면이에요. 업데이트하면서 조금씩 바뀔 수 있어요.</p>
     <div class="shots">
       <figure class="shot"><img src="assets/screens/1_dm_pop.webp?v=3" width="540" height="1088" loading="lazy" alt="버블톡 앱 화면: 말하고 나면 퐁">
         <figcaption><b>말하고 나면 퐁</b>정한 시간이 지나면 버블이 사라져요</figcaption></figure>
@@ -253,9 +254,9 @@ index_main = '''<section class="hero">
 
 <section class="block alt cta">
   <div class="wrap">
-    <h2>곧 만나요</h2>
-    <p class="sub">안드로이드 앱을 먼저 준비하고 있어요. 소식이 궁금하면 메일로 물어봐 주세요.</p>
-    <span class="soon">구글 플레이 출시 준비 중</span>
+    <h2>지금 만나요</h2>
+    <p class="sub">안드로이드 휴대폰이라면 구글 플레이에서 바로 받을 수 있어요. 아이폰 출시 일정은 아직 정해지지 않았어요.</p>
+    <a class="store" href="https://play.google.com/store/apps/details?id=kr.bubbletalk.app" target="_blank" rel="noopener">구글 플레이에서 받기</a>
   </div>
 </section>
 <script src="assets/site.js?v=4" defer></script>'''
@@ -408,7 +409,8 @@ delete_main = f'''<article class="doc"><div class="wrap">
 notfound_main = '''<section class="block cta"><div class="wrap">
 <h2>퐁! 이 페이지는 사라졌어요</h2>
 <p class="sub">찾는 페이지가 없거나 주소가 바뀌었어요.</p>
-<a class="ghost" id="open-app" href="index.html">첫 화면으로</a>
+<p class="badges center"><a class="ghost" id="open-app" href="index.html">첫 화면으로</a>
+<a class="store" id="get-app" href="https://play.google.com/store/apps/details?id=kr.bubbletalk.app" target="_blank" rel="noopener" hidden>구글 플레이에서 받기</a></p>
 </div></section>
 <script>
 (function () {
@@ -418,12 +420,13 @@ notfound_main = '''<section class="block cta"><div class="wrap">
   document.title = (room ? '단체방 초대' : '친구 초대') + ' · 버블톡';
   document.querySelector('.cta h2').textContent = room ? '버블톡 단체방에 초대받았어요' : '버블톡 친구 초대를 받았어요';
   document.querySelector('.cta .sub').textContent = room
-    ? '앱이 있으면 아래 버튼으로 열어 주세요. 링크는 24시간 동안 쓸 수 있고, 만 14세 미만은 링크로 들어갈 수 없어요. 버블톡은 지금 출시 준비 중이에요.'
-    : '앱이 있으면 아래 버튼으로 열어 주세요. 버블톡은 지금 출시 준비 중이에요.';
+    ? '앱이 있으면 아래 버튼으로 열어 주세요. 앱이 없으면 구글 플레이에서 먼저 받아 주세요. 링크는 24시간 동안 쓸 수 있고, 만 14세 미만은 링크로 들어갈 수 없어요.'
+    : '앱이 있으면 아래 버튼으로 열어 주세요. 앱이 없으면 구글 플레이에서 먼저 받아 주세요. 버블톡은 지금 안드로이드에서 쓸 수 있어요.';
+  document.getElementById('get-app').hidden = false;
   var btn = document.getElementById('open-app');
   btn.textContent = '버블톡 앱에서 열기';
   btn.href = /Android/i.test(navigator.userAgent)
-    ? 'intent://bubbletalk.kr' + location.pathname + location.search + '#Intent;scheme=https;package=kr.bubbletalk.app;end'
+    ? 'intent://bubbletalk.kr' + location.pathname + location.search + '#Intent;scheme=https;package=kr.bubbletalk.app;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=kr.bubbletalk.app') + ';end'
     : 'index.html';
 })();
 </script>'''
@@ -492,7 +495,7 @@ guardian_main = '''<article class="doc"><div class="wrap">
 FAQ = [
     ('버블톡', [
         ('버블톡은 어떤 앱인가요?', '말풍선(버블)이 정해진 시간만 떠 있다가 사라지는 메신저예요. 글과 이모티콘으로 대화해요.'),
-        ('어디서 받을 수 있나요?', '지금은 출시 준비 중이에요. 안드로이드를 먼저 준비하고 있고, 아이폰 출시 일정은 아직 정해지지 않았어요.'),
+        ('어디서 받을 수 있나요?', '안드로이드 휴대폰은 구글 플레이에서 "버블톡"을 찾아 받을 수 있어요. 첫 화면의 구글 플레이 버튼을 눌러도 돼요. 아이폰 출시 일정은 아직 정해지지 않았어요.'),
         ('휴대폰 두 대에서 같은 아이디를 쓸 수 있나요?', '아니요. 먼저 로그인한 휴대폰 한 대에서만 쓸 수 있어요. 휴대폰을 바꿀 때는 쓰던 휴대폰에서 로그아웃해 주세요. 휴대폰을 잃어버렸다면 로그인 화면의 비밀번호 찾기로 새 비밀번호를 정하면 돼요.'),
     ]),
     ('대화', [
