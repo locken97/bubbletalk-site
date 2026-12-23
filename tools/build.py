@@ -65,6 +65,8 @@ def page(filename, title, desc, main, extra_head=''):
     full_title = '버블톡' if filename == 'index.html' else f'{title} · 버블톡'
     url = 'https://bubbletalk.kr/' + ('' if filename == 'index.html' else filename)
     # 검색에 올릴 쪽만 대표 주소를 적음 (없는 페이지·운영자 화면은 빼고, 운영자 화면은 noindex)
+    # 네이버 서치어드바이저 소유확인 (첫 화면만, 지우면 소유확인이 풀림)
+    verify = '<meta name="naver-site-verification" content="292d25bc5d1e72d1d709d925c94a63c23ef8a3a6">\n' if filename == 'index.html' else ''
     canonical = '' if filename in ('404.html', 'admin.html') else f'<link rel="canonical" href="{url}">\n'
     return f'''<!doctype html>
 <html lang="ko">
@@ -84,7 +86,7 @@ def page(filename, title, desc, main, extra_head=''):
 <meta property="og:image:alt" content="버블톡 - 쌓아 두고 읽는 메신저 말고, 지금 대화하는 버블톡">
 <meta property="og:url" content="{url}">
 <meta name="twitter:card" content="summary_large_image">
-{canonical}<meta name="theme-color" content="#8ECDF2">
+{canonical}{verify}<meta name="theme-color" content="#8ECDF2">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
