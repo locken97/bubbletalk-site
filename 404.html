@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -43,7 +43,8 @@
 <section class="block cta"><div class="wrap">
 <h2>퐁! 이 페이지는 사라졌어요</h2>
 <p class="sub">찾는 페이지가 없거나 주소가 바뀌었어요.</p>
-<a class="ghost" id="open-app" href="/index.html">첫 화면으로</a>
+<p class="badges center"><a class="ghost" id="open-app" href="/index.html">첫 화면으로</a>
+<a class="store" id="get-app" href="https://play.google.com/store/apps/details?id=kr.bubbletalk.app" target="_blank" rel="noopener" hidden>구글 플레이에서 받기</a></p>
 </div></section>
 <script>
 (function () {
@@ -53,12 +54,13 @@
   document.title = (room ? '단체방 초대' : '친구 초대') + ' · 버블톡';
   document.querySelector('.cta h2').textContent = room ? '버블톡 단체방에 초대받았어요' : '버블톡 친구 초대를 받았어요';
   document.querySelector('.cta .sub').textContent = room
-    ? '앱이 있으면 아래 버튼으로 열어 주세요. 링크는 24시간 동안 쓸 수 있고, 만 14세 미만은 링크로 들어갈 수 없어요. 버블톡은 지금 출시 준비 중이에요.'
-    : '앱이 있으면 아래 버튼으로 열어 주세요. 버블톡은 지금 출시 준비 중이에요.';
+    ? '앱이 있으면 아래 버튼으로 열어 주세요. 앱이 없으면 구글 플레이에서 먼저 받아 주세요. 링크는 24시간 동안 쓸 수 있고, 만 14세 미만은 링크로 들어갈 수 없어요.'
+    : '앱이 있으면 아래 버튼으로 열어 주세요. 앱이 없으면 구글 플레이에서 먼저 받아 주세요. 버블톡은 지금 안드로이드에서 쓸 수 있어요.';
+  document.getElementById('get-app').hidden = false;
   var btn = document.getElementById('open-app');
   btn.textContent = '버블톡 앱에서 열기';
   btn.href = /Android/i.test(navigator.userAgent)
-    ? 'intent://bubbletalk.kr' + location.pathname + location.search + '#Intent;scheme=https;package=kr.bubbletalk.app;end'
+    ? 'intent://bubbletalk.kr' + location.pathname + location.search + '#Intent;scheme=https;package=kr.bubbletalk.app;S.browser_fallback_url=' + encodeURIComponent('https://play.google.com/store/apps/details?id=kr.bubbletalk.app') + ';end'
     : 'index.html';
 })();
 </script>
