@@ -63,6 +63,9 @@ def page(filename, title, desc, main, extra_head=''):
         f'<a href="{href}"{" aria-current=\"page\"" if href == filename else ""}>{label}</a>'
         for href, label in NAV)
     full_title = '버블톡' if filename == 'index.html' else f'{title} · 버블톡'
+    url = 'https://bubbletalk.kr/' + ('' if filename == 'index.html' else filename)
+    # 검색에 올릴 쪽만 대표 주소를 적음 (없는 페이지·운영자 화면은 빼고, 운영자 화면은 noindex)
+    canonical = '' if filename in ('404.html', 'admin.html') else f'<link rel="canonical" href="{url}">\n'
     return f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -72,9 +75,16 @@ def page(filename, title, desc, main, extra_head=''):
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:image" content="https://bubbletalk.kr/assets/icon-256.png">
-<meta property="og:url" content="https://bubbletalk.kr/{'' if filename == 'index.html' else filename}">
-<meta name="theme-color" content="#8ECDF2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="버블톡">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://bubbletalk.kr/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="버블톡 - 쌓아 두고 읽는 메신저 말고, 지금 대화하는 버블톡">
+<meta property="og:url" content="{url}">
+<meta name="twitter:card" content="summary_large_image">
+{canonical}<meta name="theme-color" content="#8ECDF2">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -488,7 +498,7 @@ FAQ = [
     ('대화', [
         ('버블은 언제 사라지나요?', '방마다 정한 수명이 지나면 사라져요. 수명은 30초부터 24시간까지 고를 수 있고, 새 방은 1분으로 시작해요. 다른 사람이 화면에서 본 때부터 수명이 시작돼요.'),
         ('사라진 버블을 되살릴 수 있나요?', '아니요, 운영자도 되살릴 수 없어요. 간직하고 싶은 버블은 사라지기 전에 보관함에 담아 주세요. 보관함은 내 휴대폰에만 있고, 휴대폰을 바꾸면 옮겨지지 않아요.'),
-        ('운영자가 대화를 볼 수 있나요?', '일반 대화는 종단간 암호화되어 볼 수 없어요. 신고할 때 첨부한 버블은 처리를 위해 운영자에게 전달되고, 퀴즈의 문제와 답은 채점을 위해 서버에서 처리돼요.'),
+        ('운영자가 대화를 볼 수 있나요?', '일반 대화는 종단간 암호화되어 볼 수 없어요. 신고할 때 첨부한 버블은 처리를 위해 운영자에게 전달되고, 퀴즈의 문제와 답은 채점을 위해 서버에서 처리돼요. 버블에 단 공감도 대화 내용이 아니어서 서버에 저장되고, 그 버블이 사라질 때 함께 지워져요.'),
         ('화면 캡처를 막아 주나요?', '막지 않고, 캡처했다는 알림도 없어요. 개인정보나 비밀번호는 대화로 보내지 마세요.'),
         ('사진을 보낼 수 있나요?', '대화로는 보낼 수 없어요. 프로필 사진과 배경 사진만 올릴 수 있고, 친구에게만 보여요.'),
     ]),
